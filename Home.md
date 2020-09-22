@@ -8,4 +8,4 @@
 
 ### SSO
 
-1. [SPA SSO with Gluu CE]() - Single Page Application(Angular, React, others SPA) Single Sign On integration with Gluu CE using AppAuth JS
+1. [SPA SSO with Gluu CE using AppAuth JS](https://github.com/kdhttps/appauth-angular-gluu/wiki/SPA-SSO-with-Gluu-CE-using-AppAuth-JS) - Single Page Application(Angular, React, others SPA) Single Sign On integration with Gluu CE using AppAuth JS

@@ -113,9 +113,9 @@ Below all code in one file. Please check my (https://github.com/kdhttps/appauth-
     }
     ```
 
-3. Third Step is AppAuth needs your OP Server configuration information that is provided by endpoint https://your_op_server.com/.well-known/openid-configuration.
+3. Third Step is AppAuth needs your OP Server configuration information that is provided by endpoint `https://your_op_server.com/.well-known/openid-configuration`.
 
-    Below AppAuthJS code help you hit, get info, and stored info in local storage. This information is internally used by AppAuthJS.
+    Below AppAuthJS code help you hit, get info, and stored info in `local storage`. This information is internally used by AppAuthJS.
 
     You just need to pass two parameters.
 
@@ -130,7 +130,7 @@ Below all code in one file. Please check my (https://github.com/kdhttps/appauth-
     FetchRequestor,
     } from '@openid/appauth';
 
-    AuthorizationServiceConfiguration.fetchFromIssuer([your_op_seerver_url], new FetchRequestor())
+    AuthorizationServiceConfiguration.fetchFromIssuer(environment.OPServer, new FetchRequestor())
                 .then((response) => {
                     console.log(response)
                     // You need to add auth request code here
@@ -182,13 +182,13 @@ OP Server will authenticate the user and redirect back to your side with code in
 
 #### :star: Code Handler and get `access_token`
 
-Let's assume URL in the browser is like now https://client.com/callback?code=[code_send_by_op_server]
+Let's assume URL in the browser is like now `http://localhosr:4200/callback?code=[code_send_by_op_server]`
 
-we are now on /callback react-router. so you need to handle the next operations on this route.
+we are now on `/callback` angular page. so you need to handle the next operations on this route.
 
 Note: You can combine these steps into one file. Currently, for an easy explanation, I am doing it in different files.
 
-1. The first step you need to configure the AuthorizationNotifier which will trigger when you want to process code(the code from URL).
+1. The first step you need to configure the `AuthorizationNotifier` which will trigger when you want to process code(the code from URL).
 
     ```js
     import {
@@ -233,46 +233,49 @@ Note: You can combine these steps into one file. Currently, for an easy explanat
     ```js
     const tokenHandler = new BaseTokenRequestHandler(new FetchRequestor());
 
-    notifier.setAuthorizationListener((request, response, error) => {
-            console.log('Authorization request complete ', request, response, error);
-            if (response) {
-                console.log(`Authorization Code  ${response.code}`);
+    this.notifier.setAuthorizationListener((request, response, error) => {
+      console.log('Authorization request complete ', request, response, error);
+      if (response) {
+        this.request = request;
+        this.response = response;
+        this.code = response.code;
+        console.log(`Authorization Code  ${response.code}`);
 
-                let extras = null;
-                if (request && request.internal) {
-                    extras = {};
-                    extras.code_verifier = request.internal.code_verifier;
-                }
-
-                // A. First, you need to create a token request object
-                const tokenRequest = new TokenRequest({
-                    client_id: 'your_client_id',
-                    redirect_uri: 'your_redirect_login_url',
-                    grant_type: GRANT_TYPE_AUTHORIZATION_CODE,
-                    code: response.code,
-                    extras
-                });
-
-                // B. Again get configuration information
-                AuthorizationServiceConfiguration.fetchFromIssuer(
-                    environment.OPServer, 
-                    new FetchRequestor()
-                    )
-                    .then((oResponse) => {
-                        const configuration = oResponse;
-                        // C. Hit `/token` endpoint and get token
-                        return tokenHandler.performTokenRequest(configuration, tokenRequest);
-                    })
-                    .then((oResponse) => {
-                        localStorage.setItem('access_token', oResponse.accessToken);
-                        // do operation now as per your need
-                        props.history.push('/profile');
-                    })
-                    .catch(oError => {
-                        setError(oError);
-                    });
-            }
+        let extras = null;
+        if (this.request && this.request.internal) {
+          extras = {};
+          extras.code_verifier = this.request.internal.code_verifier;
+        }
+        
+        // A. First, you need to create a token request object
+        const tokenRequest = new TokenRequest({
+          client_id: environment.clientId,
+          redirect_uri: environment.redirectURL,
+          grant_type: GRANT_TYPE_AUTHORIZATION_CODE,
+          code: this.code,
+          refresh_token: undefined,
+          extras
         });
+
+        // B. Again get configuration information
+        AuthorizationServiceConfiguration.fetchFromIssuer(environment.OPServer, new FetchRequestor())
+          .then((oResponse: any) => {
+            this.configuration = oResponse;
+            
+            // C. Hit `/token` endpoint and get token
+            return this.tokenHandler.performTokenRequest(this.configuration, tokenRequest);
+          })
+          .then((oResponse) => {
+            localStorage.setItem('access_token', oResponse.accessToken);
+            
+            // do operation now as per your need
+            this.router.navigate(['/profile']);
+          })
+          .catch(oError => {
+            this.error = oError;
+          });
+      }
+    });
     ```
 
     Now, you have `access_token`, you can store it in localStorage and use it in the whole application.

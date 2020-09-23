@@ -113,14 +113,14 @@ Below all code in one file. Please check my (https://github.com/kdhttps/appauth-
     }
     ```
 
-3. Third Step is AppAuth needs your OP Server configuration information that is provided by endpoint https://server.com/.well-known/openid-configuration.
+3. Third Step is AppAuth needs your OP Server configuration information that is provided by endpoint https://your_op_server.com/.well-known/openid-configuration.
 
     Below AppAuthJS code help you hit, get info, and stored info in local storage. This information is internally used by AppAuthJS.
 
     You just need to pass two parameters.
 
     ```
-    A. Your OP Server URL: for example: https://server.com
+    A. Your OP Server URL: for example: https://your_op_server.com
     B. FetchRequester: It is Javascript Fetch API to make an HTTP Request to OP configuration endpoint. If you miss this parameter, It will use JQuery and we don't want to use JQuery in React Application.
     ```
 
@@ -285,7 +285,7 @@ let's assume we are now on `/profile` page.
 
 ```js
 const fetchUserInfo = async (token) => {
-    const res = await fetch(`https://server.com/userinfo`, {
+    const res = await fetch(`https://your_op_server.com/userinfo`, {
         headers: {
             authorization: `Bearer ${token}`
         }

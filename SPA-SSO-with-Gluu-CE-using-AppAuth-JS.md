@@ -284,36 +284,20 @@ Note: You can combine these steps into one file. Currently, for an easy explanat
 
 You don't need AppAuthJS for this task. You just need to hit the `/userinfo` endpoint of your OP Server and it will return you the user information.
 
-let's assume we are now on `/profile` page.
+let's assume we are now on `/profile` page or component.
 
 ```js
-const fetchUserInfo = async (token) => {
-    const res = await fetch(`https://your_op_server.com/userinfo`, {
-        headers: {
-            authorization: `Bearer ${token}`
-        }
-    });
-    return res.json();
-};
-
-export const Profile = () => {
-    const [userInfo, setUserInfo] = useState(null);
-
-    useEffect(() => {
-        const fetchToken = localStorage.getItem('access_token');
-        fetchUserInfo(fetchToken)
-            .then((info) => {
-                console.log(info);
-                setUserInfo(info);
-            })
-        return () => {
-        }
-    }, []);
-
-  return (
-  .....
-  );
+this.accessToken = localStorage.getItem('access_token') || null;
+if (!this.accessToken) {
+    return;
 }
+
+this.http.get(environment.OPServer + environment.userInfoEndpoint, { 
+    headers: {authorization: 'Bearer ' + this.accessToken}
+})
+.subscribe((response) => {
+    this.userInfo = response;
+});
 ```
 
 Done.

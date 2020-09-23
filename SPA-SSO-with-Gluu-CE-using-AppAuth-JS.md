@@ -121,7 +121,7 @@ Below all code in one file. Please check my (https://github.com/kdhttps/appauth-
 
     ```
     A. Your OP Server URL: for example: https://your_op_server.com
-    B. FetchRequester: It is Javascript Fetch API to make an HTTP Request to OP configuration endpoint. If you miss this parameter, It will use JQuery and we don't want to use JQuery in React Application.
+    B. FetchRequester: It is Javascript Fetch API to make an HTTP Request to OP configuration endpoint. If you miss this parameter, It will use JQuery and we don't want to use JQuery in SPA Application.
     ```
 
     ```js

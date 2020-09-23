@@ -10,7 +10,7 @@ There are three flow for **Single Page Application(SPA)**.
 2. Authorization Code Flow (without PKCE) - This is not really for SPA Applications
 3. Authorization Code PKCE Flow
 
-Your `Single Page Application(Angular, React, etc..)` is `RP(Relying Party)` now here.
+Your `Single Page Application(Angular, React, etc..)` is acting as a `RP(Relying Party)` here now.
 
 ## :x: Why not **implicit flow**?
 Because it exposes `access_token` into the `browser URL` and you will not have **refresh_token** facility because OP client is not able to call **/token** endpoint which requires client authentication.
@@ -52,7 +52,7 @@ In this case, the **/token** endpoint is not protected by [**Token Endpoint auth
     console.log(code_challenge)
     ```
 
-    This is a simple Node.js code. For SPA applications, there is the best library  available that is [AppAuth JS](https://github.com/openid/AppAuth-JS). Check blog here on [AppAuth JS integration with Single Page application](https://github.com/   kdhttps/appauth-angular-gluu/wiki/SPA-SSO-with-Gluu-CE-using-AppAuth-JS)
+    This is a simple Node.js code. For SPA applications, there is the best library  available that is [AppAuth JS](https://github.com/openid/AppAuth-JS). Check blog here on [AppAuth JS integration with Single Page application](https://github.com/kdhttps/appauth-angular-gluu/wiki/SPA-SSO-with-Gluu-CE-using-AppAuth-JS)
 
 2. Authorization request to OP Server
 

@@ -315,11 +315,13 @@ export const Profile = () => {
 
 Done.
 
-We just integrated AppAuth JS into React Application.
+## is SSO done here?
 
-Please check my appauth-react repo for whole integration.
+Yes, you just integrated SSO feature into your Single Page Application. This is just a one application. Now make a copy of [appauth-angular-gluu] code, run it on other port and add one more `redirect_uri` ito your OP Client in your OP Server. 
 
-If you are on angular then please check my appauth-angular repo.
+Run your second application and request for login. You will redirected to OP Server but it will not prompt from login page because your session is still on OP Server side because you already logged in in first application. This is what `Single Sign On`. You need to login only once. 
+
+In case session expire, OP server will show you login page for authentication and then after you can easily use other application without any login page.
 
 You can integrate AppAuthJS in any client-side technology using the above steps.
 

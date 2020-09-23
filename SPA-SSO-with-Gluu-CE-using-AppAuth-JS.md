@@ -323,6 +323,16 @@ Run your second application and request for login. You will redirected to OP Ser
 
 In case session expire, OP server will show you login page for authentication and then after you can easily use other application without any login page.
 
+## What is Next?
+
+You are using Single Page Application that means you are 101% calling REST API(backend) for data and other features using the `access_token` which you just got in above last step. 
+
+Now you need to secure your REST API application using `access_token` where you can `introspect the token` and validate the user. You can also use this `access_token` at your Backend side to get `userinfo` and authorize the user.
+
+To secure you backend application with OAuth 2.0 Access Token check my next blog `Secure your REST API application using Gluu Gateway`.
+
+---------------------------------------------------
+
 You can integrate AppAuthJS in any client-side technology using the above steps.
 
 Hope this will help !!!

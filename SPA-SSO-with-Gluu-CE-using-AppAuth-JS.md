@@ -231,7 +231,7 @@ Note: You can combine these steps into one file. Currently, for an easy explanat
     ```
 
     ```js
-    const tokenHandler = new BaseTokenRequestHandler(new FetchRequestor());
+    this.tokenHandler = new BaseTokenRequestHandler(new FetchRequestor());
 
     this.notifier.setAuthorizationListener((request, response, error) => {
       console.log('Authorization request complete ', request, response, error);

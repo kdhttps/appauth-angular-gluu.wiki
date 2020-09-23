@@ -15,6 +15,33 @@ In this blog, I'll describe how to achieve SSO with Gluu Server.
 
 Let's integrated and implement Step by Step
 
+## Authorization Code PKCE Flow
+
+![Authorization Code PKCE Flow](https://user-images.githubusercontent.com/39133739/93978111-202f0f00-fd99-11ea-9bfd-ed8c5df7b44d.png)
+
+```
+https://sequencediagram.org
+
+title OIDC Authorization Code PKCE Flow
+
+actor "++**User**++" as User #yellow
+fontawesome5solid f2d0 "++**RP**++" as RP #purple
+fontawesome5solid f5fd "++**Gluu OIDC Server**++" as OIDC #green
+
+User->RP: login request or directly request \nfor protected resources \nusing browser or mobile app
+RP->OIDC: Redirect to **you_op_server.com/authorize** endpoint with \n**repsonse_type=code**, **redirect_uri**, **state**, \n**code_challenge** and **code_challenge_method**
+note over OIDC#lightgreen: Auth Process Started \ne.g. Login page or 2FA
+note over OIDC#lightgreen: User enter credentials
+note over OIDC#lightgreen: OIDC Server Authenticate the user and \nif all is ok then redirect to RP with **code** and **state
+OIDC->RP: Redirected to RP \n**your_rp.com/redirect_uri?code=[string]&state=[string]**
+RP->OIDC: Request to \n**your_op_server.com/token** endpoint with \n**code** and **code_verifier**
+OIDC->RP: Return **access_token**
+RP->OIDC: Request to \n**your_op_server.com/userinfo** endpoint with **access_token** 
+OIDC->RP: Return user details
+RP->RP: Verify user and allow
+RP->User: Allow login or \nallow to access protected endpoints(resources)
+```
+
 ## Implementation and integration
 
 ### Stage 1 OP Server Configuration: Create a new OP Client into your OP Server
@@ -37,6 +64,7 @@ Our angular app is RP(Relying Party) here. There are 3 main steps
 
 :star: Code Handler and get `access_token`
 
+Let's take a look step by step
 
 #### :star: Authorization Request to OP Server
 

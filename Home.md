@@ -6,6 +6,6 @@
 
 2. [The Best Security for Single Page Applications(SPA) - OpenID Connect OAuth 2.0 Authorization Code PKCE Flow](https://dev.to/kdhttps/the-best-security-for-single-page-applications-spa-openid-connect-oauth-2-0-authorization-code-pkce-flow-544p)
 
-### SSO
+### SSO with Gluu CE
 
 1. [SPA SSO with Gluu CE using AppAuth JS](https://github.com/kdhttps/appauth-angular-gluu/wiki/SPA-SSO-with-Gluu-CE-using-AppAuth-JS) - Single Page Application(Angular, React, others SPA) Single Sign On integration with Gluu CE using AppAuth JS

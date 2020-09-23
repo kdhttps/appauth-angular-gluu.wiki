@@ -10,7 +10,7 @@ There are three flow for **Single Page Application(SPA)**.
 2. Authorization Code Flow (without PKCE) - This is not really for SPA Applications
 3. Authorization Code PKCE Flow
 
-Here is now you `Single Page Application(Angular, React, etc..)` is `RP(Relying Party)`.
+Your `Single Page Application(Angular, React, etc..)` is `RP(Relying Party)` now here.
 
 ## :x: Why not **implicit flow**?
 Because it exposes `access_token` into the `browser URL` and you will not have **refresh_token** facility because OP client is not able to call **/token** endpoint which requires client authentication.
@@ -35,14 +35,14 @@ PKCE stands for **Proof Key for Code Exchange**.
 
 In this case, the **/token** endpoint is not protected by [**Token Endpoint authentication methods**](http://webconcepts.info/concepts/oauth-token-endpoint-auth-method/). `OP Server` use **code_challenge** and **code_verifier** to verify token request. So you don't need to add any  `authentication methods` for `token endpoint`. If you have any method then remove it using your OP Admin Panel.
 
-## :heavy_check_mark: Authorization Code PKCE flow and implementation
+### PKCE Flow and implementation
 
 ![Authorization Code PKCE Flow](https://user-images.githubusercontent.com/39133739/93978111-202f0f00-fd99-11ea-9bfd-ed8c5df7b44d.png)
 
 1. First, you need to **code_verifier** and **code_challenge**. Below is the code of `Node.js` to generate **code_challenge**. **code_verifier** is just a random string.
 
     ```javascript
-    var     code_verifier="s4vqXQA0ePi98eS9Px4jcghBi7UQHRaQl6jMRwLkBj9Eh8g1yxnesereK4jUHdAT0H   kLEWBPLZ8z35HX1Ditxf"
+    var code_verifier="s4vqXQA0ePi98eS9Px4jcghBi7UQHRaQl6jMRwLkBj9Eh8g1yxnesereK4jUHdAT0HkLEWBPLZ8z35HX1Ditxf"
 
     const crypto = require('crypto')
     const base64url = require('base64url')
@@ -54,9 +54,11 @@ In this case, the **/token** endpoint is not protected by [**Token Endpoint auth
 
     This is a simple Node.js code. For SPA applications, there is the best library  available that is [AppAuth JS](https://github.com/openid/AppAuth-JS). Check blog here on [AppAuth JS integration with Single Page application](https://github.com/   kdhttps/appauth-angular-gluu/wiki/SPA-SSO-with-Gluu-CE-using-AppAuth-JS)
 
-2.Authorization request to OP Server
+2. Authorization request to OP Server
 
-    ```sh
+    Use above generated `code_challenge` and pass it into authorization request.
+
+    ```
     HTTP Get redirect
 
     https://your_op_server.com/authorize

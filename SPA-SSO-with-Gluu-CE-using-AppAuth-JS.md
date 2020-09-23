@@ -325,7 +325,7 @@ In case session expire, OP server will show you login page for authentication an
 
 ## What is Next?
 
-You are using Single Page Application that means you are 101% calling REST API(backend) for data and other features using the `access_token` which you just got in above last step. 
+You are using Single Page Application that means you are 101% calling REST API(backend) for data and other features. 
 
 Now you need to secure your REST API application using `access_token` where you can `introspect the token` and validate the user. You can also use this `access_token` at your Backend side to get `userinfo` and authorize the user.
 

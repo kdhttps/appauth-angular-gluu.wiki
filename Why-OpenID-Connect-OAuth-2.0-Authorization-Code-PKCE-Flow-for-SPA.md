@@ -39,59 +39,59 @@ In this case, the **/token** endpoint is not protected by [**Token Endpoint auth
 
 ![Authorization Code PKCE Flow](https://user-images.githubusercontent.com/39133739/93978111-202f0f00-fd99-11ea-9bfd-ed8c5df7b44d.png)
 
-1.First, you need to **code_verifier** and **code_challenge**. Below is the code of `Node.js` to generate **code_challenge**. **code_verifier** is just a random string.
+1. First, you need to **code_verifier** and **code_challenge**. Below is the code of `Node.js` to generate **code_challenge**. **code_verifier** is just a random string.
 
-```javascript
-var code_verifier="s4vqXQA0ePi98eS9Px4jcghBi7UQHRaQl6jMRwLkBj9Eh8g1yxnesereK4jUHdAT0HkLEWBPLZ8z35HX1Ditxf"
+    ```javascript
+    var     code_verifier="s4vqXQA0ePi98eS9Px4jcghBi7UQHRaQl6jMRwLkBj9Eh8g1yxnesereK4jUHdAT0H   kLEWBPLZ8z35HX1Ditxf"
 
-const crypto = require('crypto')
-const base64url = require('base64url')
+    const crypto = require('crypto')
+    const base64url = require('base64url')
 
-var hash = crypto.createHash('sha256').update(code_verifier).digest();
-var code_challenge = base64url.encode(hash)
-console.log(code_challenge)
-```
+    var hash = crypto.createHash('sha256').update(code_verifier).digest();
+    var code_challenge = base64url.encode(hash)
+    console.log(code_challenge)
+    ```
 
-This is a simple Node.js code. For SPA applications, there is the best library available that is [AppAuth JS](https://github.com/openid/AppAuth-JS). Check blog here on [AppAuth JS integration with Single Page application](https://github.com/kdhttps/appauth-angular-gluu/wiki/SPA-SSO-with-Gluu-CE-using-AppAuth-JS)
+    This is a simple Node.js code. For SPA applications, there is the best library  available that is [AppAuth JS](https://github.com/openid/AppAuth-JS). Check blog here on [AppAuth JS integration with Single Page application](https://github.com/   kdhttps/appauth-angular-gluu/wiki/SPA-SSO-with-Gluu-CE-using-AppAuth-JS)
 
 2.Authorization request to OP Server
 
-```sh
-HTTP Get redirect
+    ```sh
+    HTTP Get redirect
 
-https://your_op_server.com/authorize
-?redirect_uri=https://client.com/callback
-&client_id=[your_client_id]
-&response_type=code
-&state=[uuid]
-&scope=openid%20email%20profile
-&code_challenge=[code_challenge]
-&code_challenge_method=S256
-```
+    https://your_op_server.com/authorize
+    ?redirect_uri=https://client.com/callback
+    &client_id=[your_client_id]
+    &response_type=code
+    &state=[uuid]
+    &scope=openid%20email%20profile
+    &code_challenge=[code_challenge]
+    &code_challenge_method=S256
+    ```
 
-3.OP Server authenticates the user and redirects back to `https://client.com/callback` with code in URL. You can check the above flow diagram.
+3. OP Server authenticates the user and redirects back to `https://client.com/callback` with code in URL. You can check the above flow diagram.
 
-4.Now request to **https://your_op_server.com/token** with **code** and **code_challenge**.
+4. Now request to **https://your_op_server.com/token** with **code** and **code_challenge**.
 
-```sh
-HTTP POST https://your_op_server.com/token
-content-type: application/x-www-form-urlencoded
-accept: application/json
+    ```sh
+    HTTP POST https://your_op_server.com/token
+    content-type: application/x-www-form-urlencoded
+    accept: application/json
 
-Form Data:
-grant_type: authorization_code
-client_id: [your_client_id]
-redirect_uri: [your_callback_url]
-code: [code]
-code_verifier: [code_verifier]
-```
+    Form Data:
+    grant_type: authorization_code
+    client_id: [your_client_id]
+    redirect_uri: [your_callback_url]
+    code: [code]
+    code_verifier: [code_verifier]
+    ```
 
-This request will return your JSON response with **access_token** 
+    This request will return your JSON response with **access_token** 
 
-5.Request to **https://your_op_server.com/usernifo** endpoint with **access_token** and get user info. 
+5. Request to **https://your_op_server.com/usernifo** endpoint with **access_token** and get user info. 
 
 I am not forcing you to use `PKCE flow` but it is better than the `implicit flow`.
 
 I've integrated the Authorization Code PKCE flow with Single Page Application. Check blog here on [AppAuth JS integration with Single Page application](https://github.com/kdhttps/appauth-angular-gluu/wiki/SPA-SSO-with-Gluu-CE-using-AppAuth-JS)
 
-Happy Helping :blush:, Thank you !!!
+Thank you :blush:!!!

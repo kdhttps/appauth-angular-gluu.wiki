@@ -1,17 +1,17 @@
 ## SPA SSO with Gluu CE using AppAuth JS
 
-Now we can easily integrate the Single Sign On(SSO) feature into any Single Page application(SPA) using [AppAuth JS](https://github.com/openid/AppAuth-JS). The [AppAuth JS](https://github.com/openid/AppAuth-JS) is the best library to integrate `OpenID Connect Authorization Code PKCE Flow` at your any single page application technology.
+Now we can easily integrate the Single Sign On(SSO) feature into any Single Page Application(SPA) using [AppAuth JS](https://github.com/openid/AppAuth-JS). The [AppAuth JS](https://github.com/openid/AppAuth-JS) is the best library to integrate `OpenID Connect Authorization Code PKCE Flow` at your any single page application technology.
 
 Before starting this, please check [OpenID Connect OAuth 2.0 Overview and Security Flows](https://github.com/kdhttps/node-passport/wiki/OpenID-Connect-OAuth-2.0-Overview-and-Security-Flows) and [The Best Security for Single Page Applications(SPA) - OpenID Connect OAuth 2.0 Authorization Code PKCE Flow](https://github.com/kdhttps/appauth-angular-gluu/wiki/Why-OpenID-Connect-OAuth-2.0-Authorization-Code-PKCE-Flow-for-SPA) for overview and details.
 
-In this blog, I'll describe how to achieve SSO with Gluu Server.
+In this blog, I'll describe how to achieve SSO with the Gluu Server.
 
 ## Prerequisites
 
 1. Node JS >= 12.x.x
 1. @angular/cli >= 10.1.2
 1. [Gluu CE](https://gluu.org/docs/gluu-server) >= 4.x.x, I am using Gluu Server as a OpenID Connect Provider. [Check here for more details about Gluu Server](https://gluu.org/docs/gluu-server)
-1. Clone or download RP(Angular App) Client from here [appauth-angular-gluu](https://github.com/kdhttps/appauth-angular-gluu). Currently I am using Angulat as a Single Page Application technology. By following this below steps you can easily inegrate it with your any single page application technology.
+1. Clone or download RP(Angular App) Client from here [appauth-angular-gluu](https://github.com/kdhttps/appauth-angular-gluu). Currently I am using Angular as a Single Page Application technology. By following these below steps you can easily integrate it with your any single page application technology.
 
 Let's integrated and implement Step by Step
 
@@ -46,13 +46,13 @@ RP->User: Allow login or \nallow to access protected endpoints(resources)
 
 ### Stage 1 OP Server Configuration: Create a new OP Client into your OP Server
 
-In `Gluu` case, You can use `oxTrust(Admin UI)` to create OP Client and get `Client ID` and `Client Secret`. We need this `client details` in `RP` application for next step.
+In the `Gluu` case, You can use `oxTrust(Admin UI)` to create OP Client and get `Client ID` and `Client Secret`. We need this `client details` in the `RP` application for the next step.
 
-Configure client as per details in screenshot:
+Configure client as per details in the screenshot:
 
 ![Gluu_create_client](https://user-images.githubusercontent.com/39133739/93894073-f54aa980-fd0b-11ea-84d1-fb8a7c51e5aa.png)
 
-Create new client and you will get `client id` and `client secret`. We need this details in next step.
+Create a new client and you will get `client id` and `client secret`. We need these details in next step.
 
 ### Stage 2 RP Configuration: Imtegrate AppAuth JS into Angular Application
 
@@ -70,7 +70,7 @@ Let's take a look step by step
 
 The first task is to make the authorization requests to the OpenID Connect server.
 
-Below all code in one file. Please check my (https://github.com/kdhttps/appauth-angular-gluu) repo for whole code.
+Below all code in one file. Please check my (https://github.com/kdhttps/appauth-angular-gluu) repo for the whole code.
 
 1.  First step is to initialize the `RedirectRequestHandler`. This object is responsible to handle the redirect task. It needs 4 Parameters.
 
@@ -97,11 +97,11 @@ Below all code in one file. Please check my (https://github.com/kdhttps/appauth-
     );
     ```
 
-2. Second step is to configure query param parser
+2. Second step is to configure the query param parser
 
-    It is for URL parsing. Default it assume that you have `#` in URL. If you worked on `OLD Angular.js` then it uses `#` for client-side routing.
+    It is for URL parsing. Default it assume that you have `#` in the URL. If you worked on `OLD Angular.js` then it uses `#` for client-side routing.
 
-    If you want to change this method then you can easily overwrite the method like below code: 
+    If you want to change this method then you can easily overwrite the method like the below code: 
 
     ```js
     import {BasicQueryStringUtils, LocationLike, StringMap} from '@openid/appauth';
@@ -140,7 +140,7 @@ Below all code in one file. Please check my (https://github.com/kdhttps/appauth-
                 });
     ```
 
-4. Make an auth request. Below is a combined code with configuration info step. Pass extra parameters using `extra` property.
+4. Make an auth request. Below is a combined code with the configuration info step. Pass extra parameters using `extra` property.
 
     ```js
      AuthorizationServiceConfiguration.fetchFromIssuer(environment.OPServer, new FetchRequestor())
@@ -178,13 +178,13 @@ Below all code in one file. Please check my (https://github.com/kdhttps/appauth-
 
 #### :star: OP Server authentication and redirect back
 
-OP Server will authenticate the user and redirect back to your side with code in URL. Let's assume you configure redirect login URL is https://client.com/callback. Please check my `appauth-angular-gluu` repo for `Flow GIF` and code. You will get an idea.
+OP Server will authenticate the user and redirect back to your side with code in the URL. Let's assume you configure redirect login URL is https://client.com/callback. Please check my `appauth-angular-gluu` repo for `Flow GIF` and code. You will get an idea.
 
 #### :star: Code Handler and get `access_token`
 
 Let's assume URL in the browser is like now `http://localhosr:4200/callback?code=[code_send_by_op_server]`
 
-we are now on `/callback` angular page. so you need to handle the next operations on this route.
+we are now on the `/callback` angular page. so you need to handle the next operations on this route.
 
 Note: You can combine these steps into one file. Currently, for an easy explanation, I am doing it in different files.
 
@@ -218,7 +218,7 @@ Note: You can combine these steps into one file. Currently, for an easy explanat
     authorizationHandler.completeAuthorizationRequestIfPossible()
     ```
 
-    Once this code executes, it will trigger the notifier and in the response object, you will get code from URL.
+    Once this code executes, it will trigger the notifier and in the response object, you will get code from the URL.
 
 3. Request for `access_token`
 
@@ -284,7 +284,7 @@ Note: You can combine these steps into one file. Currently, for an easy explanat
 
 You don't need AppAuthJS for this task. You just need to hit the `/userinfo` endpoint of your OP Server and it will return you the user information.
 
-let's assume we are now on `/profile` page or component.
+let's assume we are now on the `/profile` page or component.
 
 ```js
 this.accessToken = localStorage.getItem('access_token') || null;
@@ -304,19 +304,19 @@ Done.
 
 ## is SSO done here?
 
-Yes, you just integrated SSO feature into your Single Page Application. This is just a one application. Now make a copy of [appauth-angular-gluu] code, run it on other port and add one more `redirect_uri` ito your OP Client in your OP Server. 
+Yes, you just integrated the SSO feature into your Single Page Application. This is just one application. Now make a copy of [appauth-angular-gluu] code, run it on other port and add one more `redirect_uri` into your OP Client in your OP Server. 
 
-Run your second application and request for login. You will redirected to OP Server but it will not prompt from login page because your session is still on OP Server side because you already logged in in first application. This is what `Single Sign On`. You need to login only once. 
+Run your second application and request for login. You will be redirected to OP Server but it will not prompt from the login page because your session is still on OP Server-side because you already logged in in the first application. This is what `Single Sign-On`. You need to login only once. 
 
-In case session expire, OP server will show you login page for authentication and then after you can easily use other application without any login page.
+In the case session expire, OP server will show you the login page for authentication, and then after you can easily use other applications without any login page.
 
 ## What is Next?
 
-You are using Single Page Application that means you are 101% calling REST API(backend) for data and other features. 
+You are using Single Page Application which means you are 101% calling REST API(backend) for data and other features. 
 
 Now you need to secure your REST API application using `access_token` where you can `introspect the token` and validate the user. You can also use this `access_token` at your Backend side to get `userinfo` and authorize the user.
 
-To secure you backend application with `OAuth 2.0 Access Token`. Check my next blog `Secure your REST API application using Gluu Gateway and its OAuth plugins`.
+To secure your backend application with `OAuth 2.0 Access Token`. Check my next blog `Secure your REST API application using Gluu Gateway and its OAuth plugins`.
 
 ---------------------------------------------------
 

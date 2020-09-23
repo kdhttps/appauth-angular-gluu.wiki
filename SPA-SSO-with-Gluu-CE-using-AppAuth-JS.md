@@ -31,6 +31,13 @@ Create new client and you will get `client id` and `client secret`. We need this
 
 Our angular app is RP(Relying Party) here. There are 3 main steps
 
+:star: Authorization Request to OP Server
+
+:star: OP Server authentication and redirect back
+
+:star: Code Handler and get `access_token`
+
+
 #### :star: Authorization Request to OP Server
 
 The first task is to make the authorization requests to the OpenID Connect server.

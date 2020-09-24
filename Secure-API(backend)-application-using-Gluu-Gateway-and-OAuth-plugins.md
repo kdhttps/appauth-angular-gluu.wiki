@@ -177,3 +177,15 @@ There are plugins available in GG which provides the security. Overall we just n
 
 ![oauth-plugin](https://user-images.githubusercontent.com/39133739/94132921-9a38c400-fe7d-11ea-8062-13fcda38871a.png)
 
+You may face cors problem when you call GG from your angular application for that you need to add `cors` plugin which is by default comes with Kong CE adition. [Check here for `cors` plugin configuration](https://gluu.org/docs/gg/4.2/tutorials/angular-oauth-role-security/#cors-plugin).
+
+### 4. Configure `Consumer OP Client`
+
+Follow these steps to configure the consumer using GG UI:
+
+- Click `CONSUMERS` on the left panel in GG UI
+
+- Click on the `+ CREATE CONSUMER` button and add `client_id` in the `Gluu Client Id` field. This is the same client which you are using in Angular App. We need to register this clients `client_id` into Gluu Gateway Consumer so it will only allow this client to access protected resources.
+
+![oauth-demo7.png](https://gluu.org/docs/gg/4.2/img/angular-demo-13.png)
+

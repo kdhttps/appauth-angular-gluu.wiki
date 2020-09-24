@@ -9,3 +9,7 @@
 ### SSO with Gluu CE
 
 1. [SPA SSO with Gluu CE using AppAuth JS](https://github.com/kdhttps/appauth-angular-gluu/wiki/SPA-SSO-with-Gluu-CE-using-AppAuth-JS) - Single Page Application(Angular, React, others SPA) Single Sign On integration with Gluu CE using AppAuth JS
+
+### Gluu Gateway Security
+
+1. [Secure API(backend) application using Gluu Gateway and OAuth plugins](https://github.com/kdhttps/appauth-angular-gluu/wiki/Secure-API(backend)-application-using-Gluu-Gateway-and-OAuth-plugins)

@@ -189,3 +189,12 @@ Follow these steps to configure the consumer using GG UI:
 
 ![oauth-demo7.png](https://gluu.org/docs/gg/4.2/img/angular-demo-13.png)
 
+Configuration is finished here. Now you need to call the protected API using GG Kong Proxy Endpoint.
+
+## Request to Proxy
+
+GG Kong expose the proxy endpoint on the port `:443` so you just need to call api in your angular app and pass `access_token` in authorization header.
+
+If all is ok then you will get response from the GG.
+
+Thank you !!!

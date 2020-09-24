@@ -1,24 +1,24 @@
 ## Secure REST API application using Gluu Gateway and OAuth plugins
 
-You can now secure your any API application with `Zero line of Code` using `Gluu Gateway`. You focus on your products features and let handle your product security by `Gluu Gateway`. What you need to do it to **install Gluu Gateway** and **Configure your application with Gluu Gateway**.
+You can now secure your any API applications with `Zero line of Code` using `Gluu Gateway`. You focus on your products features and let handle your product security by `Gluu Gateway`. What you need to do it to **install Gluu Gateway** and **Configure your application with Gluu Gateway**.
 
-The Gluu Gateway has many features and plugin to secure different type of applications, needs and requirments. In this blog I am mainly focusing on the API Application. For this, I am using `gluu-oauth-auth` plugin for authenticate the request using access token. 
+The Gluu Gateway has many features and plugin to secure different types of applications, needs, and requirements. In this blog, I am mainly focusing on the API Application. For this, I am using `gluu-oauth-auth` plugin to authenticate the request using an access token. 
 
 Before starting this, check [OpenID Connect OAuth 2.0 Overview and Security Flows](https://github.com/kdhttps/node-passport/wiki/OpenID-Connect-OAuth-2.0-Overview-and-Security-Flows) for more details on OpenID Connect and terms and also check [Single Page Application SSO With Gluu CE using AppAuth JS](https://github.com/kdhttps/appauth-angular-gluu/wiki/SPA-SSO-with-Gluu-CE-using-AppAuth-JS).
 
 ## Flow
 
-In this tutorials, I am going to secure our API application using `gluu-oauth-auth` plugin. It does two things.
+In this tutorial, I am going to secure our API application using `gluu-oauth-auth` plugin. It does two things.
 
-1. Introspect the token, check token is active or not and cache the token authentication.
+1. Introspect the token, check token is active or not, and cache the token authentication.
 
 2. Validate the OP Client which we used to get the `access_token`.
 
-Let's assume you have angular app which request to OP Server for user authentication using `OP client's client_id/client_secret` and get `access token`. After this angular app requesting to this Gluu Gateway secured application with `access token` in authorization header. I covered this part in [Single Page Application SSO With Gluu CE using AppAuth JS](https://github.com/kdhttps/appauth-angular-gluu/wiki/SPA-SSO-with-Gluu-CE-using-AppAuth-JS) blog so take a look into this blog first.
+Let's assume you have an angular app that requests to OP Server for user authentication using `OP client's client_id/client_secret` and get `access token`. After this angular app requesting this Gluu Gateway secured the application with `access token` in the authorization header. I covered this part in [Single Page Application SSO With Gluu CE using AppAuth JS](https://github.com/kdhttps/appauth-angular-gluu/wiki/SPA-SSO-with-Gluu-CE-using-AppAuth-JS) blog so take a look into this blog first.
 
-Let's call `OP client's client_id/client_secret` as a `Consumer OP Client`, but why?, You will get it in next following steps. This is the OP client which is validate by `Gluu Gateway` in second step and this is the same client by which you requested for **access_token**. You need to register this `OP Client` into Gluu Gateway. We will see this configuration in next following steps.
+Let's call `OP client's client_id/client_secret` as a `Consumer OP Client`, but why?, You will get it in the next following steps. This is the OP client which is validated by `Gluu Gateway` in the second step and this is the same client by which you requested for **access_token**. You need to register this `OP Client` into Gluu Gateway. We will see this configuration in the next following steps.
 
-Next flow is in below diagram.
+The next flow is in the below diagram.
 
 ![OIDC Authorization Code PKCE Flow and Gluu Gateway API Security](https://user-images.githubusercontent.com/39133739/94115067-d876b900-fe66-11ea-9a6e-134fac407d7c.png)
 
@@ -69,21 +69,21 @@ RP->User: Show data
 
 - Gluu Gateway OAuth plugin introspect the token and validate the token
 
-- Next it verify the OP Consumer client
+- Next, it verifies the OP Consumer client
 
-- If all ok then GG request to your backend API, get response and return to RP Client
+- If all ok then GG request to your backend API, get a response, and return to RP Client
 
 As I told you you don't need to do a single line of code for security integration what you need to do it to install Gluu Gateway and configure your application in it. So let's configure your application with Gluu Gateway.
 
 ## Prerequisites
 
 ### Gluu Server 
-This is our OpenID Connect Server (OP Server), from where Requesting(Relying) party issue the OAuth token with scopes. [Install Gluu](https://gluu.org/docs/ce/4.2/installation-guide/install-ubuntu/).
+This is our OpenID Connect Server (OP Server), from where the Requesting(Relying) party issue the OAuth token with scopes. [Install Gluu](https://gluu.org/docs/ce/4.2/installation-guide/install-ubuntu/).
 
 ### Gluu Gateway(GG)
 This is our Resource Server (RS), where we will configure our backend application and it will validate the access tokens. [Install Gluu Gateway](https://gluu.org/docs/gg/4.2).
 
-After installation of GG you will get following components:
+After installation of GG you will get the following components:
 
 - [Kong](https://konghq.com)
 
@@ -91,26 +91,26 @@ After installation of GG you will get following components:
 
     It provides two endpoints. One is `Admin Endpoint` and `Proxy Endpoint`.
 
-    `Admin Endpoint` is used to configure upstream app, services, routes, consumers and plugins.
+    `Admin Endpoint` is used to configure upstream apps, services, routes, consumers, and plugins.
 
     `Proxy Endpoint` is your final endpoint which accept request from clients. In our case, the angular application calling this endpoint for protected resources.
 
 - [GG UI](https://gluu.org/docs/gg/4.2/admin-guide/getting-started/)
 
-    It is Admin GG UI Panel. Where you can configure your backend API, routes, consumer and plugins.
+    It is Admin GG UI Panel. Where you can configure your backend API, routes, consumer, and plugins.
 
 - [Gluu Plugins](https://gluu.org/docs/gg/4.2/admin-guide/enable-plugins/)
 
-    Gluu Gateway provide many plugins. [Check here for list](https://gluu.org/docs/gg/4.2/admin-guide/enable-plugins/). We are only using `gluu-oauth-auth` plugin for request authentication.  
+    Gluu Gateway provides many plugins. [Check here for list](https://gluu.org/docs/gg/4.2/admin-guide/enable-plugins/). We are only using the `gluu-oauth-auth` plugin for request authentication.  
 
 ### Backend API(Protected Resources)
-We can also call it as a `Protected resources` or `Upstream App` or `target` or `backend APIs`. In this blog, I am using a demo Node.js App, available [here](). You should have to deploy this app on Gluu-Gateway machine. This is your backend application which you want to secure and used by your frontend application e.g. mobile app, web frontend app.
+We can also call it as a `Protected resources` or `Upstream App` or `target` or `backend APIs`. In this blog, I am using a demo Node.js App, available [here](). You should have to deploy this app on the Gluu-Gateway machine. This is your backend application that you want to secure and used by your frontend application e.g. mobile app, web frontend app.
 
 ### Angular Client
-I am using Angular Client to access protected resources. This is your Frontend application which request to Gluu Gateway. Check blog [Single Page Application SSO With Gluu CE using AppAuth JS](https://github.com/kdhttps/appauth-angular-gluu/wiki/SPA-SSO-with-Gluu-CE-using-AppAuth-JS) for detail configuration and implementation. You can use your any application, overall you need application which will request to GG protected API.
+I am using Angular Client to access protected resources. This is your Frontend application which requests to Gluu Gateway. Check blog [Single Page Application SSO With Gluu CE using AppAuth JS](https://github.com/kdhttps/appauth-angular-gluu/wiki/SPA-SSO-with-Gluu-CE-using-AppAuth-JS) for detail configuration and implementation. You can use your application, overall you need an application that will request to GG protected API.
 
 ### Consumer OP Client
-This is the same client which you are using in Angular App. I am calling this as a `Consumer OP Client`. We need to register this clients `client_id` into Gluu Gateway so it will only allow this client to access protected resources.
+This is the same client that you are using in the Angular App. I am calling this as a `Consumer OP Client`. We need to register this clients `client_id` into Gluu Gateway so it will only allow this client to access protected resources.
 
 ## Configuration
 
@@ -123,14 +123,14 @@ There are mainly 4 steps
 
 ### 1. Configure your Backend API Application into Gluu Gateway Service
 
-We need to first register Backend API Application which we want to secure using Gluu Gateway. `Service` is the Kong entity. After authentication GG use this configuration to request and get response from Backend API Application.
+We need to first register the Backend API Application which we want to secure using Gluu Gateway. `Service` is the Kong entity. After authentication GG uses this configuration to request and get a response from the Backend API Application.
 
-My API Backend is runnig on `http://localhost:3000` so I am configuring service as per that. You need to set configuration as per your application.
+My API Backend is running on `http://localhost:3000` so I am configuring service as per that. You need to set configuration as per your application.
 
 Follow these step to `add a Service` using `GG UI`:
 
 - Click `SERVICES` on the left panel
-- Click on `+ ADD NEW SERVICE` button
+- Click on the `+ ADD NEW SERVICE` button
 - Fill in the following boxes:
     
     **Name:** `test-app`, you can give any name here.
@@ -141,12 +141,12 @@ Follow these step to `add a Service` using `GG UI`:
 
 ### 2. Configure Kong Gateway Routes
 
-The `Routes` is specially used by the GG Kong to recognize and accept the request. It is child entity which we need to add it into `Service` object.
+The `Routes` is specially used by the GG Kong to recognize and accept the request. It is a child entity that we need to add it into the `Service` object.
 
 Follow these step to `add a Route` using `GG UI`:
 
 - Click `SERVICES` on the left panel
-- Click on the `test-app` service, which we created on above step
+- Click on the `test-app` service, which we created on the above step
 - Click `Routes`
 - Click the `+ ADD ROUTE` button
 
@@ -166,18 +166,18 @@ There are plugins available in GG which provides the security. Overall we just n
 - Click `ROUTES` on the left panel
 - Click on the `route id/name` with `gluu.local.org` as the host
 - Click on `Plugins`
-- Click on `+ ADD PLUGIN` button
+- Click on the `+ ADD PLUGIN` button
 - You will see `Gluu OAuth Auth and PEP` title and `+` icon
-- Now you will see below form
+- Now you will see below the form
     
     - Set `Disable` to `OAUTH PEP Scope expression configuration`, we don't need this for now
-    - Set blank to `OXD Id`, `Client Id` and `Client Secret`. GG UI will create one seperate client for plugin usage.
-    - Leave `Headers` as it is or configure as per your requirments. 
-    - Click on `ADD Plugin` button to add plugin
+    - Set blank to `OXD Id`, `Client Id`, and `Client Secret`. GG UI will create one separate client for plugin usage.
+    - Leave `Headers` as it is or configure as per your requirements. 
+    - Click on the `ADD Plugin` button to add plugin
 
 ![oauth-plugin](https://user-images.githubusercontent.com/39133739/94132921-9a38c400-fe7d-11ea-8062-13fcda38871a.png)
 
-You may face cors problem when you call GG from your angular application for that you need to add `cors` plugin which is by default comes with Kong CE adition. [Check here for `cors` plugin configuration](https://gluu.org/docs/gg/4.2/tutorials/angular-oauth-role-security/#cors-plugin).
+You may face cors problem when you call GG from your angular application for that you need to add `cors` plugin which is by default comes with Kong CE addition. [Check here for `cors` plugin configuration](https://gluu.org/docs/gg/4.2/tutorials/angular-oauth-role-security/#cors-plugin).
 
 ### 4. Configure `Consumer OP Client`
 
@@ -185,7 +185,7 @@ Follow these steps to configure the consumer using GG UI:
 
 - Click `CONSUMERS` on the left panel in GG UI
 
-- Click on the `+ CREATE CONSUMER` button and add `client_id` in the `Gluu Client Id` field. This is the same client which you are using in Angular App. We need to register this clients `client_id` into Gluu Gateway Consumer so it will only allow this client to access protected resources.
+- Click on the `+ CREATE CONSUMER` button and add `client_id` in the `Gluu Client Id` field. This is the same client that you are using in the Angular App. We need to register this clients `client_id` into Gluu Gateway Consumer so it will only allow this client to access protected resources.
 
 ![oauth-demo7.png](https://gluu.org/docs/gg/4.2/img/angular-demo-13.png)
 

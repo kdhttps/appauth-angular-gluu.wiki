@@ -195,7 +195,20 @@ Configuration is finished here. Now you need to call the protected API using GG 
 
 GG Kong expose the proxy endpoint on the port `:443` so you just need to call api in your angular app and pass `access_token` in authorization header.
 
-As per my configuration, I am calling proxy endpoint like `https://gluu.local.org:443/images` with `access_token` in authorization header.
+As per my configuration, I am calling proxy endpoint like `https://gluu.local.org:443/posts` with `access_token` in authorization header.
+
+Below code is the angular code to call GG Proxy Endpoint:
+
+```js
+this.http.get('https://gluu.local.org:443/posts', 
+    {headers: {authorization: 'Bearer ' + this.accessToken}}
+)
+      .subscribe((response) => {
+        this.images = response;
+      }, (error) => {
+        console.log(error);
+      });
+```
 
 If all is ok then you will get response from the GG.
 
